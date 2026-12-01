@@ -73,21 +73,21 @@ html[data-tab="about"] .bsd{color:#555;background:#f1f1ed}
 
 /* ---------- Intro (first visit per session) ---------- */
 .intro{display:none}
-.intro-pending .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:500;background:#060606;animation:intro-exit 1s var(--ease-io) 1.65s forwards}
-.intro-inner{width:min(440px,74vw);display:grid;gap:26px;animation:intro-inner-exit .7s var(--ease-io) 1.5s forwards}
-.intro-logo{width:100%;animation:intro-logo 1.4s var(--ease-out) .1s both}
+.intro-pending .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:500;background:#060606;animation:intro-exit 1s var(--ease-io) 2.75s forwards}
+.intro-inner{width:min(440px,74vw);display:grid;gap:26px;animation:intro-inner-exit .7s var(--ease-io) 2.6s forwards}
+.intro-logo{width:100%;animation:intro-logo 2s var(--ease-out) .15s both}
 .intro-meter{height:1px;background:#ffffff1c;overflow:hidden;direction:ltr}
-.intro-meter span{display:block;height:100%;background:#f2f2ee;transform-origin:left;animation:intro-meter 1.4s var(--ease-io) .05s both}
+.intro-meter span{display:block;height:100%;background:#f2f2ee;transform-origin:left;animation:intro-meter 2.5s var(--ease-io) .05s both}
 .intro-meta{display:flex;justify-content:space-between;font-family:var(--serif);font-size:13px;letter-spacing:.32em;color:#8a8a8a;line-height:1}
 .intro-count{font-variant-numeric:tabular-nums;letter-spacing:.1em}
 @keyframes intro-logo{from{opacity:0;clip-path:inset(0 50% 0 50%);filter:blur(8px);transform:scale(.96)}to{opacity:1;clip-path:inset(0 0 0 0);filter:blur(0);transform:none}}
 @keyframes intro-meter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes intro-exit{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
 @keyframes intro-inner-exit{to{opacity:0;transform:translateY(-28px)}}
-.intro-pending .hero-line>span{animation-delay:1.85s}
-.intro-pending .hero-line:nth-child(2)>span{animation-delay:2s}
-.intro-pending .hero-enter{animation-delay:2.15s}
-.intro-pending .hero-actions.hero-enter{animation-delay:2.3s}
+.intro-pending .hero-line>span{animation-delay:2.95s}
+.intro-pending .hero-line:nth-child(2)>span{animation-delay:3.1s}
+.intro-pending .hero-enter{animation-delay:3.25s}
+.intro-pending .hero-actions.hero-enter{animation-delay:3.4s}
 
 /* ---------- Header ---------- */
 .site-header{background:linear-gradient(180deg,#151515d9,#0b0b0bd9);border-color:#ffffff17;box-shadow:0 12px 32px -22px #000a,inset 0 1px 0 #ffffff0f;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border-radius:16px;view-transition-name:site-header}
@@ -172,11 +172,11 @@ html[data-tab="about"] .bsd{color:#555;background:#f1f1ed}
 .hero-art{translate:calc(var(--hx,0)*14px) calc(var(--hy,0)*10px)}
 .art-label-top,.cross-one{translate:calc(var(--hx,0)*-16px) calc(var(--hy,0)*-12px)}
 .art-label-bottom,.cross-two{translate:calc(var(--hx,0)*20px) calc(var(--hy,0)*14px)}
-.intro-pending .hero-badge,.intro-pending .hero-bottom{animation:fade-up 1s var(--ease-out) 2.4s both}
+.intro-pending .hero-badge,.intro-pending .hero-bottom{animation:fade-up 1s var(--ease-out) 3.5s both}
 
 /* ---------- Tapes (crossing marquees) ---------- */
 /* Two straight kinetic rows: big chrome/outline words, and a quiet serif line moving the other way. */
-.tapes{--tape-gold:linear-gradient(100deg,#c49d3e 0%,#f6dc8e 18%,#e2b955 34%,#fff6d6 50%,#ebc666 66%,#fff0bd 82%,#c49d3e 100%);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,24px);padding-block:clamp(46px,5.5vw,84px);background:radial-gradient(ellipse 55% 110% at 50% 45%,#2b2412,#12100a 45%,#090909 78%);border-block:1px solid #4a3e1e}
+.tapes{--tape-gold:var(--gold-lux);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:clamp(14px,1.6vw,24px);padding-block:clamp(46px,5.5vw,84px);background:radial-gradient(ellipse 55% 110% at 50% 45%,#2b2412,#12100a 45%,#090909 78%);border-block:1px solid #4a3e1e}
 .tapes::after{content:'';position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#d9b56a80,transparent);pointer-events:none}
 .tape{position:relative;overflow:hidden;direction:rtl;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 .tape-front{order:1}
@@ -649,10 +649,10 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
    Accent system — every chapter keeps the same dark base and finish but gets its own metal.
    app.js sets html[data-tab]; everything below reads the --accent tokens.
    ========================================================================== */
-:root,:root[data-tab="home"]{--accent:#f0cf74;--accent-light:#fff1bf;--accent-deep:#c49d3e}   /* bright champagne gold */
-:root[data-tab="work"]{--accent:#d99a7e;--accent-light:#f6cdb9;--accent-deep:#8e5038}         /* rose gold / copper */
+:root,:root[data-tab="home"]{--accent:#e0ac3e;--accent-light:#fbe39a;--accent-deep:#8c5f1a}   /* rich polished gold */
+:root[data-tab="work"]{--accent:#4fd8cf;--accent-light:#b9f5ef;--accent-deep:#1f8f88}         /* bright aqua / turquoise */
 :root[data-tab="services"]{--accent:#8fb8e3;--accent-light:#d6e8fb;--accent-deep:#3f6690}     /* ice silver-blue */
-:root[data-tab="about"]{--accent:#c27a4e;--accent-light:#ecb48e;--accent-deep:#8a4a26}        /* bronze / terracotta */
+:root[data-tab="about"]{--accent:#a23b52;--accent-light:#dc95a3;--accent-deep:#5e1a2b}        /* deep burgundy / wine */
 :root[data-tab="process"]{--accent:#5fbf95;--accent-light:#b8eed5;--accent-deep:#2a7656}      /* emerald */
 :root[data-tab="faq"]{--accent:#ad97e3;--accent-light:#dfd5fb;--accent-deep:#5e4a99}          /* amethyst */
 :root[data-tab="contact"]{--accent:#e6a85a;--accent-light:#f9d7a0;--accent-deep:#9a6326}      /* warm amber gold */
@@ -732,3 +732,20 @@ h2 .key{background:var(--accent-text);-webkit-background-clip:text;background-cl
 @media(max-width:650px){.brand{min-width:0;flex-shrink:1}.brand img{max-width:100%}}
 @media(max-width:400px){.brand img{width:104px}.nav-contact{gap:10px;padding-inline:12px}}
 @media(max-width:340px){.brand img{width:92px}}
+
+/* ---------- Luxury gold (home chapter): multi-band polished metal — deep bronze shadows, rich gold body, pale champagne highlights ---------- */
+:root{
+  --gold-lux:linear-gradient(100deg,#6e4610 0%,#a87522 8%,#e2ad45 16%,#fbe7a8 23%,#fff6d4 27%,#e9b94f 34%,#a06d1f 43%,#c9922f 50%,#f6d77e 58%,#fff3c4 62%,#d9a441 70%,#8a5a18 80%,#c48f32 88%,#f3d27a 95%,#fbe7a8 100%);
+}
+:root:not([data-tab]),:root[data-tab="home"]{
+  --chrome:var(--gold-lux);
+  --accent-text:linear-gradient(100deg,#8a5a18 -10%,#d9a441 18%,#fbe7a8 38%,#fff6d4 46%,#e2ad45 60%,#a87522 80%,#e9b94f 100%,#8a5a18 115%);
+  --accent-fill:linear-gradient(110deg,#c48f32,#f3d27a 30%,#fff3c4 46%,#e2ad45 62%,#b07a24 85%,#d9a441);
+  --accent-glow:color-mix(in srgb,#e0ac3e 40%,transparent);
+}
+.hero-line>.chrome-text{filter:drop-shadow(0 1px 0 #3b2406b3) drop-shadow(0 14px 34px #e0ac3e26)}
+.tape-front .tape-track span{filter:drop-shadow(0 2px 0 #2e1c05)}
+
+/* Studio logo sits fully inside its orbit ring (ring = 74% of the stage, 64% on phones) */
+.about-logo-stage img{width:58%}
+@media(max-width:650px){.about-logo-stage img{width:52%}}

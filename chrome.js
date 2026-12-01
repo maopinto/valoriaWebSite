@@ -125,7 +125,11 @@ void main(){
   col = mix(col * 0.86, col + 0.08, fres);
   col *= mix(0.45, 1.0, calcAO(p, n));
   // Gold metal: reflections are tinted warm (deeper in the shadows, paler near the sky lights)
-  col *= mix(vec3(1.0, 0.7, 0.26), vec3(1.0, 0.84, 0.5), smoothstep(-0.4, 0.6, r.y)) * 1.22;
+  // rich bronze-orange in the shadows -> saturated yellow gold in the body -> pale champagne at the highlights
+  float g = smoothstep(-0.4, 0.7, r.y);
+  vec3 tint = mix(vec3(0.95, 0.58, 0.18), vec3(1.0, 0.78, 0.32), smoothstep(0.0, 0.55, g));
+  tint = mix(tint, vec3(1.0, 0.9, 0.62), smoothstep(0.55, 1.0, g));
+  col *= tint * 1.22;
   col = 1.0 - exp(-col * 1.6);
   col += (hash(gl_FragCoord.xy) - 0.5) / 255.0;
   gl_FragColor = vec4(col * alpha, alpha);

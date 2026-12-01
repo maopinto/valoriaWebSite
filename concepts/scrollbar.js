@@ -24,10 +24,13 @@
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
-  const scrollToPointer = clientY => {
+  // While dragging, scroll instantly (html has scroll-behavior:smooth, which would make every
+  // pointer move start a new animation that lags behind the hand) and move the thumb in the same frame.
+  const scrollToPointer = (clientY, instant) => {
     const max = root.scrollHeight - innerHeight;
-    const ratio = (clientY - bar.getBoundingClientRect().top - thumbHeight / 2) / (trackHeight - thumbHeight);
-    scrollTo(0, Math.min(1, Math.max(0, ratio)) * max);
+    const ratio = Math.min(1, Math.max(0, (clientY - bar.getBoundingClientRect().top - thumbHeight / 2) / (trackHeight - thumbHeight)));
+    if (instant) thumb.style.transform = `translateY(${ratio * (trackHeight - thumbHeight)}px)`;
+    scrollTo({ top: ratio * max, behavior: instant ? 'instant' : 'smooth' });
   };
   let dragOffset = 0;
   thumb.addEventListener('pointerdown', event => {
@@ -37,7 +40,7 @@
     dragOffset = event.clientY - thumb.getBoundingClientRect().top - thumbHeight / 2;
     bar.classList.add('is-dragging');
   });
-  thumb.addEventListener('pointermove', event => { if (bar.classList.contains('is-dragging')) scrollToPointer(event.clientY - dragOffset); });
+  thumb.addEventListener('pointermove', event => { if (bar.classList.contains('is-dragging')) scrollToPointer(event.clientY - dragOffset, true); });
   const stop = () => bar.classList.remove('is-dragging');
   thumb.addEventListener('pointerup', stop);
   thumb.addEventListener('pointercancel', stop);

@@ -1,1 +1,256 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>אובייקט — קונספט עיצובי של Valoria</title><link rel="stylesheet" href="concept.css"></head><body class="objects"><div class="notice">קונספט עיצובי עצמאי של Valoria. המוצר להמחשה ואינו מוצע למכירה.</div><header><a class="logo" href="#home">אובייקט</a><nav aria-label="ניווט בקונספט"><a href="#story">המחשבה</a><a href="#details">הפרטים</a></nav></header><main><section class="hero" id="home"><div><div class="eyebrow">צורה. חומר. מחשבה.</div><h1>פחות.<br>אבל מדויק.</h1><p>יש חפצים שממלאים את הבית.<br>ויש כאלה שנותנים לו מקום לנשום.</p><div class="finish"><p id="finish-label">גוון הקונספט: פחם</p><div class="swatches" role="group" aria-label="בחירת גוון להמחשה"><button style="--swatch:#34352f" data-finish="פחם" data-filter="none" aria-label="גוון פחם" aria-pressed="true"></button><button style="--swatch:#77786d" data-finish="אבן" data-filter="brightness(1.65) contrast(.7)" aria-label="גוון אבן" aria-pressed="false"></button><button style="--swatch:#171916" data-finish="לילה" data-filter="brightness(.55)" aria-label="גוון לילה" aria-pressed="false"></button></div></div><a class="concept-button" href="#details">הסיפור נמצא בפרטים</a></div><img class="chair-hero" id="chair" src="../assets/chair.svg" alt="איור של כיסא מודרני בעל קווים רכים בגוון פחם" width="600" height="620"></section><section class="intro" id="story"><h2>מקום לדברים<br>שנשארים.</h2><p>קונספט לחנות עיצוב שמעניקה לכל אובייקט מרחב משלו. שפה מונוכרומטית, צילום מוצר מאויר ופרטים קטנים שמזמינים להאט ולהסתכל מקרוב.</p></section><section class="object-details" id="details"><details open><summary>מחשבה על כל קו</summary><p>האיור נוצר במיוחד לקונספט הזה. הקווים המעוגלים והגוונים המאופקים מדגימים את המפגש בין עיצוב מוצר לחוויה דיגיטלית.</p></details><details><summary>חוויית בחירה פשוטה</summary><p>אפשר לנסות את בורר הגוונים בראש העמוד כדי לראות איך אינטראקציה קטנה מוסיפה תחושה של מגע וחקירה.</p></details><details><summary>על הקונספט</summary><p>זוהי עבודת קונספט עצמאית של Valoria להמחשת כיוון עיצובי. אין כאן חנות פעילה, מוצר אמיתי או אפשרות לבצע רכישה.</p></details></section></main><footer><span>אובייקט. פחות, אבל מדויק.</span><span>קונספט ואיור: Valoria Studio · להמחשה בלבד</span></footer><script>document.querySelectorAll('[data-finish]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-finish]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));document.querySelector('#chair').style.filter=button.dataset.filter;document.querySelector('#chair').alt='איור של כיסא מודרני בגוון '+button.dataset.finish;document.querySelector('#finish-label').textContent='גוון הקונספט: '+button.dataset.finish;}));</script><script src="scrollbar.js" defer></script></body></html>
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>אובייקט — קונספט עיצובי של Valoria</title>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="concept.css">
+<link rel="stylesheet" href="objects.css">
+</head>
+<body class="objects">
+<div class="notice">קונספט עיצובי עצמאי של Valoria · המוצרים להמחשה ואינם מוצעים למכירה</div>
+
+<header class="site-head">
+  <a class="logo" href="#home" aria-label="אובייקט — לראש העמוד">אובייקט<sup>®</sup></a>
+  <nav aria-label="ניווט בקונספט"><a href="#collection">הקולקציה</a><a href="#details">הפרטים</a><a href="#story">המחשבה</a></nav>
+  <a class="saved" href="#collection" aria-live="polite">שמורים <span class="saved-count">0</span></a>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <p class="eyebrow" data-reveal>צורה · חומר · מחשבה</p>
+      <h1 data-lines>
+        <span class="line"><span>פחות.</span></span>
+        <span class="line" style="--d:110ms"><span><em>אבל מדויק.</em></span></span>
+      </h1>
+      <p class="lede" data-reveal style="--d:250ms">יש חפצים שממלאים את הבית.<br>ויש כאלה שנותנים לו מקום לנשום.</p>
+      <div class="product-card" data-reveal style="--d:350ms">
+        <div class="product-top"><span class="product-name">כיסא ׳שקט׳</span><span class="product-no" dir="ltr">№ 01</span></div>
+        <p class="product-spec">אלון מוקצף · ריפוד בוקלה · 78×64×70 ס״מ</p>
+        <div class="finish">
+          <span id="finish-label">גימור: <b>פחם</b></span>
+          <div class="swatches" role="group" aria-label="בחירת גימור להמחשה">
+            <button style="--swatch:#3a3a35" data-finish="charcoal" data-name="פחם" aria-label="גימור פחם" aria-pressed="true"></button>
+            <button style="--swatch:#bdb9ad" data-finish="stone" data-name="אבן" aria-label="גימור אבן" aria-pressed="false"></button>
+            <button style="--swatch:#5b6647" data-finish="olive" data-name="זית" aria-label="גימור זית" aria-pressed="false"></button>
+            <button style="--swatch:#34466c" data-finish="ink" data-name="דיו" aria-label="גימור דיו" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stage" data-reveal="scale" style="--d:150ms">
+      <div class="plinth" aria-hidden="true"></div>
+      <span class="stage-label stage-label-a" aria-hidden="true">01 — ישיבה</span>
+      <span class="stage-label stage-label-b" aria-hidden="true">עיצוב: סטודיו אובייקט</span>
+      <svg class="chair" id="chair" data-theme="charcoal" viewBox="0 0 600 620" role="img" aria-label="איור של כיסא מודרני בעל קווים רכים בגימור פחם">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="1" y2=".5"><stop class="b1"/><stop class="b2" offset=".4"/><stop class="b3" offset=".7"/><stop class="b4" offset="1"/></linearGradient>
+          <linearGradient id="seat" x2=".3" y2="1"><stop class="s1"/><stop class="s2" offset=".4"/><stop class="s3" offset="1"/></linearGradient>
+          <linearGradient id="leg" x2="1" y2="0"><stop stop-color="#5d5d54"/><stop offset=".4" stop-color="#c7c5b9"/><stop offset=".7" stop-color="#51524a"/><stop offset="1" stop-color="#23251f"/></linearGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="12"/></filter>
+          <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+        </defs>
+        <ellipse cx="320" cy="552" rx="187" ry="22" fill="#3c3b32" opacity=".25" filter="url(#blur)"/>
+        <path d="m215 367-32 171q-1 10 10 9l12-4 43-173ZM405 363l41 170q3 10 12 6l7-4-29-178Z" fill="url(#leg)"/>
+        <path d="m267 399 9 144q1 9 10 8l8-3 6-154ZM374 375l-2 162q0 8 9 7l8-3 17-159Z" fill="#41443b"/>
+        <path d="M155 290q-22-100 8-158 19-36 58-31l149 28q43 8 52 50l29 141q9 35-30 51l-125 54q-38 13-66-15Z" fill="url(#body)" filter="url(#texture)"/>
+        <path d="M177 134q12-14 38-9l147 29q31 7 38 33l28 122q4 17-14 25l-121 46q-20 8-32-7l-78-79q-19-90-6-160Z" fill="url(#seat)"/>
+        <path class="under" d="M260 323q21-12 51-9l106 18q45 8 40 35-2 16-22 25l-118 52q-25 9-47-1l-99-47q-28-15-10-34Z"/>
+        <path d="M257 306q22-11 48-6l113 20q36 6 37 29 0 12-20 23l-119 51q-24 10-45 0l-97-43q-20-9-13-24Z" fill="url(#seat)" filter="url(#texture)"/>
+        <path d="m170 359 101 49q24 11 48 1l125-53" stroke="#d8d5c8" stroke-width="1.2" fill="none" opacity=".35"/>
+        <path d="M175 136q10-18 36-13l149 30q33 7 40 33" stroke="#e3e0d4" stroke-width="1.5" fill="none" opacity=".35"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>עיצוב שקט</span><i>✦</i><span>חומרים טבעיים</span><i>✦</i><span>קווים רכים</span><i>✦</i><span>נבנה להישאר</span><i>✦</i>
+      <span>עיצוב שקט</span><i>✦</i><span>חומרים טבעיים</span><i>✦</i><span>קווים רכים</span><i>✦</i><span>נבנה להישאר</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- Collection -->
+  <section class="collection" id="collection">
+    <div class="section-head">
+      <h2 data-lines><span class="line"><span>הקולקציה</span></span></h2>
+      <div class="filters" role="group" aria-label="סינון לפי קטגוריה">
+        <button aria-pressed="true" data-filter="all">הכל</button>
+        <button aria-pressed="false" data-filter="seat">ישיבה</button>
+        <button aria-pressed="false" data-filter="light">תאורה</button>
+        <button aria-pressed="false" data-filter="home">לבית</button>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="item" data-cat="light" data-reveal>
+        <div class="item-media">
+          <svg viewBox="0 0 300 340" role="img" aria-label="איור של מנורת שולחן כדורית">
+            <defs><radialGradient id="glow"><stop stop-color="#fff3d6" stop-opacity=".9"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+            <radialGradient id="globe" cx=".4" cy=".35"><stop stop-color="#fffdf6"/><stop offset=".6" stop-color="#f1e7d2"/><stop offset="1" stop-color="#d7c9ab"/></radialGradient></defs>
+            <ellipse cx="150" cy="304" rx="70" ry="9" fill="#000" opacity=".12"/>
+            <circle class="lamp-glow" cx="150" cy="118" r="112" fill="url(#glow)"/>
+            <path d="M108 300h84l-8-14h-68Z" fill="#232321"/>
+            <rect x="147" y="150" width="6" height="138" fill="#2c2c29"/>
+            <circle cx="150" cy="118" r="58" fill="url(#globe)"/>
+          </svg>
+        </div>
+        <div class="item-info"><div><h3>מנורה ׳ירח׳</h3><p>זכוכית חלבית · פלדה שחורה</p></div><button class="like" aria-pressed="false" aria-label="שמירת מנורה ׳ירח׳"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button></div>
+      </article>
+      <article class="item" data-cat="home" data-reveal style="--d:90ms">
+        <div class="item-media">
+          <svg viewBox="0 0 300 340" role="img" aria-label="איור של אגרטל קרמיקה כחול עם ענף">
+            <defs><linearGradient id="glaze" x2="1"><stop stop-color="#1f2b45"/><stop offset=".35" stop-color="#4d6593"/><stop offset=".55" stop-color="#7f97c2"/><stop offset="1" stop-color="#1c2740"/></linearGradient></defs>
+            <ellipse cx="150" cy="304" rx="58" ry="8" fill="#000" opacity=".14"/>
+            <path d="M156 118q22-60 64-82M160 104q-30-40-26-70M200 56q16-4 26 4M140 62q-14-6-18-18" stroke="#3d4733" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <g fill="#5f6d4c"><ellipse cx="222" cy="36" rx="12" ry="5" transform="rotate(-30 222 36)"/><ellipse cx="134" cy="32" rx="5" ry="11"/><ellipse cx="228" cy="62" rx="10" ry="4"/><ellipse cx="120" cy="44" rx="9" ry="4" transform="rotate(40 120 44)"/></g>
+            <path d="M134 118h32v16q46 26 46 92 0 46-24 74h-76q-24-28-24-74 0-66 46-92Z" fill="url(#glaze)"/>
+            <path d="M120 170q-14 30-8 74" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="150" cy="118" rx="16" ry="4" fill="#141c2e"/>
+          </svg>
+        </div>
+        <div class="item-info"><div><h3>אגרטל ׳מים׳</h3><p>קרמיקה בזיגוג עמוק</p></div><button class="like" aria-pressed="false" aria-label="שמירת אגרטל ׳מים׳"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button></div>
+      </article>
+      <article class="item" data-cat="seat" data-reveal style="--d:180ms">
+        <div class="item-media">
+          <svg viewBox="0 0 300 340" role="img" aria-label="איור של שרפרף עגול בעל שלוש רגליים">
+            <defs><linearGradient id="stoolTop" x2="1"><stop stop-color="#2b2b28"/><stop offset=".5" stop-color="#5a5a54"/><stop offset="1" stop-color="#262623"/></linearGradient></defs>
+            <ellipse cx="150" cy="304" rx="80" ry="10" fill="#000" opacity=".13"/>
+            <path d="M104 150 74 298h10l34-146ZM196 150l30 148h-10l-34-146Z" fill="#2f2f2c"/>
+            <path d="M146 156h8v146h-8Z" fill="#454540"/>
+            <path d="M92 226h116" stroke="#3a3a36" stroke-width="5"/>
+            <path d="M70 128v14q0 22 80 22t80-22v-14Z" fill="#1f1f1d"/>
+            <ellipse cx="150" cy="128" rx="80" ry="22" fill="url(#stoolTop)"/>
+            <ellipse cx="150" cy="126" rx="62" ry="14" fill="#fff" opacity=".06"/>
+          </svg>
+        </div>
+        <div class="item-info"><div><h3>שרפרף ׳עיגול׳</h3><p>אפר צבוע שחור</p></div><button class="like" aria-pressed="false" aria-label="שמירת שרפרף ׳עיגול׳"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button></div>
+      </article>
+      <article class="item" data-cat="home" data-reveal style="--d:270ms">
+        <div class="item-media">
+          <svg viewBox="0 0 300 340" role="img" aria-label="איור של שולחן צד מאבן עם עמוד מרכזי">
+            <defs><linearGradient id="stone" x2="1"><stop stop-color="#b9b5aa"/><stop offset=".45" stop-color="#e4e0d6"/><stop offset="1" stop-color="#a7a398"/></linearGradient></defs>
+            <ellipse cx="150" cy="304" rx="84" ry="10" fill="#000" opacity=".13"/>
+            <path d="M88 290v8q0 10 62 10t62-10v-8Z" fill="#9c988d"/>
+            <ellipse cx="150" cy="290" rx="62" ry="10" fill="url(#stone)"/>
+            <path d="M126 150h48v140h-48Z" fill="url(#stone)"/>
+            <path d="M140 160v120M160 160v120" stroke="#000" stroke-opacity=".06" stroke-width="3"/>
+            <path d="M62 136v14q0 18 88 18t88-18v-14Z" fill="#a19d92"/>
+            <ellipse cx="150" cy="136" rx="88" ry="18" fill="url(#stone)"/>
+            <path d="M96 132q30 8 70 2M150 128q30-2 58 6" stroke="#8d897e" stroke-opacity=".35" fill="none"/>
+          </svg>
+        </div>
+        <div class="item-info"><div><h3>שולחן צד ׳עמוד׳</h3><p>אבן טרוורטין</p></div><button class="like" aria-pressed="false" aria-label="שמירת שולחן צד ׳עמוד׳"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Details: hotspots on the chair -->
+  <section class="details" id="details">
+    <div class="details-copy">
+      <p class="eyebrow" data-reveal>( הסיפור נמצא בפרטים )</p>
+      <h2 data-lines><span class="line"><span>מחשבה</span></span><span class="line" style="--d:100ms"><span><em>על כל קו.</em></span></span></h2>
+      <ol class="callouts">
+        <li data-spot="1" data-reveal><span>01</span><div><h3>מעטפת אחת רציפה</h3><p>המשענת והידיות יוצאות מאותו קו, בלי חיבורים גלויים.</p></div></li>
+        <li data-spot="2" data-reveal style="--d:90ms"><span>02</span><div><h3>מושב שמתמסר</h3><p>שתי שכבות ספוג בצפיפויות שונות — רך מלמעלה, יציב מבפנים.</p></div></li>
+        <li data-spot="3" data-reveal style="--d:180ms"><span>03</span><div><h3>רגליים בזווית</h3><p>נטייה של שש מעלות שמחזיקה את הכיסא קל לעין ויציב על הרצפה.</p></div></li>
+      </ol>
+    </div>
+    <div class="details-stage" data-reveal="scale">
+      <svg viewBox="0 0 600 620" aria-hidden="true"><use href="#chair-art"/></svg>
+      <button class="spot" data-spot="1" style="--x:33%;--y:28%" aria-label="פרט 01: מעטפת אחת רציפה"></button>
+      <button class="spot" data-spot="2" style="--x:55%;--y:53%" aria-label="פרט 02: מושב שמתמסר"></button>
+      <button class="spot" data-spot="3" style="--x:72%;--y:78%" aria-label="פרט 03: רגליים בזווית"></button>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section class="story" id="story">
+    <blockquote data-reveal>
+      <p>״הדבר היפה ביותר בחדר<br>הוא <em>המקום הריק</em> שסביב החפץ.״</p>
+      <footer>— מתוך המניפסט של אובייקט</footer>
+    </blockquote>
+    <div class="faq">
+      <details data-reveal open><summary>למה כל כך מעט פריטים?<i aria-hidden="true"></i></summary><p>כי כל אובייקט מקבל מקום משלו — בעמוד, בחנות ובבית. האוצרות היא חלק מהעיצוב.</p></details>
+      <details data-reveal style="--d:80ms"><summary>מה מאחורי האיורים?<i aria-hidden="true"></i></summary><p>כל האיורים נוצרו במיוחד לקונספט הזה, כדי להדגים איך שפה מונוכרומטית ופרטים קטנים בונים חוויה דיגיטלית שמזמינה להאט.</p></details>
+      <details data-reveal style="--d:160ms"><summary>על הקונספט<i aria-hidden="true"></i></summary><p>זוהי עבודת קונספט עצמאית של Valoria להמחשת כיוון עיצובי. אין כאן חנות פעילה, מוצר אמיתי או אפשרות לבצע רכישה.</p></details>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="letter">
+    <h2 data-lines><span class="line"><span>מכתב אחד בחודש.</span></span><span class="line" style="--d:100ms"><span><em>בלי רעש.</em></span></span></h2>
+    <form class="letter-form" data-reveal novalidate>
+      <label class="sr-only" for="letter-email">כתובת מייל</label>
+      <input id="letter-email" type="email" placeholder="כתובת המייל שלכם" autocomplete="off">
+      <button type="submit">הרשמה <span aria-hidden="true">←</span></button>
+    </form>
+    <p class="letter-note" role="status">זהו קונספט — שום פרט לא נשלח או נשמר.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <span class="foot-word" aria-hidden="true">אובייקט</span>
+  <div class="foot-bottom"><span>אובייקט. פחות, אבל מדויק.</span><span>עיצוב, איור ופיתוח: Valoria Studio · להמחשה בלבד</span></div>
+</footer>
+
+<script>
+(() => {
+  const chair = document.getElementById('chair');
+  // The detail section reuses the hero chair drawing
+  const art = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  art.id = 'chair-art';
+  [...chair.children].forEach(node => { if (node.tagName !== 'defs') art.appendChild(node.cloneNode(true)); });
+  chair.querySelector('defs').appendChild(art);
+
+  document.querySelectorAll('[data-finish]').forEach(button => button.addEventListener('click', () => {
+    document.querySelectorAll('[data-finish]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    document.body.dataset.theme = button.dataset.finish;
+    chair.dataset.theme = button.dataset.finish;
+    chair.setAttribute('aria-label', 'איור של כיסא מודרני בעל קווים רכים בגימור ' + button.dataset.name);
+    document.querySelector('#finish-label b').textContent = button.dataset.name;
+    chair.classList.remove('is-turning'); void chair.getBoundingClientRect(); chair.classList.add('is-turning');
+  }));
+
+  const filters = document.querySelectorAll('[data-filter]');
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    document.querySelectorAll('.item').forEach(item => {
+      item.classList.toggle('is-hidden', button.dataset.filter !== 'all' && item.dataset.cat !== button.dataset.filter);
+    });
+  }));
+
+  const count = document.querySelector('.saved-count');
+  document.querySelectorAll('.like').forEach(button => button.addEventListener('click', () => {
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    button.setAttribute('aria-pressed', String(on));
+    count.textContent = document.querySelectorAll('.like[aria-pressed="true"]').length;
+    count.parentElement.classList.remove('bump'); void count.offsetWidth; count.parentElement.classList.add('bump');
+  }));
+
+  const setSpot = id => document.querySelectorAll('[data-spot]').forEach(el => el.classList.toggle('is-active', el.dataset.spot === id));
+  document.querySelectorAll('[data-spot]').forEach(el => {
+    el.addEventListener('mouseenter', () => setSpot(el.dataset.spot));
+    el.addEventListener('focus', () => setSpot(el.dataset.spot));
+    el.addEventListener('click', () => setSpot(el.dataset.spot));
+  });
+  setSpot('1');
+
+  const form = document.querySelector('.letter-form');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    form.reset();
+    const note = document.querySelector('.letter-note');
+    note.textContent = 'תודה! (זהו קונספט — שום פרט לא נשלח או נשמר.)';
+    note.classList.add('is-on');
+  });
+})();
+</script>
+<script src="concept.js" defer></script>
+<script src="scrollbar.js" defer></script>
+</body>
+</html>

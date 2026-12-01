@@ -15,14 +15,14 @@
     const count = intro && intro.querySelector('.intro-count');
     const start = performance.now();
     const tick = now => {
-      const p = clamp((now - start) / 1450, 0, 1);
+      const p = clamp((now - start) / 2550, 0, 1);
       if (count) count.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * 100)).padStart(2, '0');
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
     try { sessionStorage.setItem('valoria-intro', '1'); } catch {}
     // Wait until the delayed hero entrance has finished before clearing the intro state.
-    setTimeout(() => { root.classList.remove('intro-pending'); if (intro) intro.remove(); }, 3600);
+    setTimeout(() => { root.classList.remove('intro-pending'); if (intro) intro.remove(); }, 4700);
   }
 
   /* ---------- Headings: reveal line by line ---------- */
@@ -260,17 +260,20 @@
     });
   });
 
-  /* ---------- Marquee tapes (built when first visible, speed reacts to scrolling) ---------- */
+  /* ---------- Marquee tapes (built when first visible, speed reacts to scrolling) ----------
+     Driven by one requestAnimationFrame loop rather than Web Animations: pausing/resuming and
+     changing playbackRate on compositor animations made the band visibly hitch. Here the
+     position just keeps integrating speed × rate, so slowing, speeding and resuming are seamless. */
   const tapesBox = document.querySelector('.tapes');
-  const tapeAnimations = [];
+  const tapes = [];
   const tapeUnits = new Map();
-  let tapesBuilt = false, builtWidth = 0;
+  let tapesBuilt = false, builtWidth = 0, tapesVisible = false, tapeRaf = 0, tapeLast = 0;
+  let boost = 0, hoverRate = 1, hoverTarget = 1;
   function buildTapes(force = false) {
     if ((tapesBuilt && !force) || !tapesBox || !tapesBox.clientWidth) return;
     tapesBuilt = true;
     builtWidth = tapesBox.clientWidth;
-    tapeAnimations.forEach(animation => animation.cancel());
-    tapeAnimations.length = 0;
+    const previous = tapes.splice(0);
     tapesBox.querySelectorAll('.tape').forEach((tape, index) => {
       const track = tape.querySelector('.tape-track');
       if (!tapeUnits.has(track)) tapeUnits.set(track, track.innerHTML);
@@ -279,26 +282,47 @@
       let guard = 0;
       while (track.scrollWidth < tape.clientWidth * 1.15 && guard++ < 16) unit.forEach(node => track.appendChild(node.cloneNode(true)));
       [...track.children].forEach(node => track.appendChild(node.cloneNode(true)));
-      const speed = index === 0 ? 34 : 52; // px per second
-      const animation = track.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(50%)' }], {
-        duration: (track.scrollWidth / 2 / speed) * 1000,
-        iterations: Infinity,
-        direction: index === 0 ? 'reverse' : 'normal'
+      const loop = track.scrollWidth / 2;
+      tapes.push({
+        track, loop,
+        speed: index === 0 ? 34 : 52, // px per second
+        dir: index === 0 ? -1 : 1,
+        pos: previous[index] ? previous[index].pos % loop : 0
       });
-      tapeAnimations.push(animation);
     });
+    renderTapes();
     syncTapes();
   }
+  function renderTapes() {
+    tapes.forEach(t => {
+      const x = t.dir > 0 ? t.pos : t.loop - t.pos;
+      t.track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    });
+  }
+  function tapeFrame(now) {
+    // clamp the step so a backgrounded tab or a long frame never makes the band jump
+    const dt = Math.min(0.05, (now - (tapeLast || now)) / 1000);
+    tapeLast = now;
+    boost *= Math.pow(0.92, dt * 60);
+    hoverRate += (hoverTarget - hoverRate) * (1 - Math.pow(0.92, dt * 60));
+    const rate = hoverRate + boost;
+    tapes.forEach(t => { t.pos = (t.pos + t.speed * rate * dt) % t.loop; });
+    renderTapes();
+    tapeRaf = requestAnimationFrame(tapeFrame);
+  }
   function syncTapes() {
-    tapeAnimations.forEach(animation => { if (reduced()) animation.pause(); else animation.play(); });
+    const run = tapesVisible && tapes.length && !reduced();
+    if (run && !tapeRaf) { tapeLast = 0; tapeRaf = requestAnimationFrame(tapeFrame); }
+    if (!run && tapeRaf) { cancelAnimationFrame(tapeRaf); tapeRaf = 0; }
   }
   if (tapesBox && 'IntersectionObserver' in window) {
+    // generous margin: the loop starts well before the band scrolls into view and stops only well after it leaves
     new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) { tapeAnimations.forEach(a => a.pause()); return; }
-      buildTapes();
+      tapesVisible = entries[0].isIntersecting;
+      if (tapesVisible) buildTapes();
       syncTapes();
-    }).observe(tapesBox);
-  }
+    }, { rootMargin: '300px 0px' }).observe(tapesBox);
+  } else if (tapesBox) { tapesVisible = true; buildTapes(); }
   document.addEventListener('valoria:motion', syncTapes);
   // Rebuild when the width changes a lot (e.g. a phone rotating), so the loop never shows a gap.
   let tapeResizeTimer = 0;
@@ -308,27 +332,18 @@
       if (tapesBuilt && tapesBox.clientWidth && Math.abs(tapesBox.clientWidth - builtWidth) > 60) buildTapes(true);
     }, 250);
   }, { passive: true });
-  let lastY = scrollY, lastT = performance.now(), boost = 0, boostRaf = 0;
   // Hovering the band eases it down to a slow drift so the words can be read; leaving lets it pick up again.
-  let hoverRate = 1, hoverTarget = 1;
-  function settleBoost() {
-    boost *= 0.92;
-    hoverRate += (hoverTarget - hoverRate) * 0.08;
-    tapeAnimations.forEach(animation => { animation.playbackRate = hoverRate + boost; });
-    boostRaf = boost > 0.02 || Math.abs(hoverTarget - hoverRate) > 0.01 ? requestAnimationFrame(settleBoost) : 0;
-  }
   if (tapesBox) {
-    const setHover = target => () => { hoverTarget = target; if (!boostRaf && tapeAnimations.length && !reduced()) boostRaf = requestAnimationFrame(settleBoost); };
-    tapesBox.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') setHover(0.25)(); });
-    tapesBox.addEventListener('pointerleave', setHover(1));
+    tapesBox.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hoverTarget = 0.25; });
+    tapesBox.addEventListener('pointerleave', () => { hoverTarget = 1; });
   }
+  let lastY = scrollY, lastT = performance.now();
   addEventListener('scroll', () => {
     const now = performance.now();
     const velocity = Math.abs(scrollY - lastY) / Math.max(16, now - lastT);
     lastY = scrollY; lastT = now;
-    if (!tapeAnimations.length || reduced()) return;
+    if (!tapes.length || reduced()) return;
     boost = clamp(Math.max(boost, velocity * 2.2), 0, 4);
-    if (!boostRaf) boostRaf = requestAnimationFrame(settleBoost);
   }, { passive: true });
 
   /* ---------- Process: progress line and active steps ---------- */
